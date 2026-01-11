@@ -6,6 +6,7 @@ tupload - Upload files to telegram from URLs 🏎️
 gdupload - Upload files to google drive ☁️
 drupload - Upload files from a local directory / folder 📂
 ytupload - Upload ytdl link files 🐞
+subex - Extract subtitles from videos and upload 💎
 settings - Edit Bot Settings ⚙
 setname - Set Custom File Name 📛
 zipaswd - Set Password for Archiving 🔐
@@ -65,6 +66,36 @@ The upload log is saved at: `.upload_log.txt` inside each source folder
 
 ### To Clear Log:
 Send `/clearlog` to start fresh (re-upload everything)
+
+---
+
+<h2><b>💎 <u>Subtitle Extraction (/subex)</u> »</b></h2>
+
+### Features:
+- **FFmpeg Powered** - Extracts all internal subtitle tracks
+- **Smart Naming** - `filename_sub_eng.srt` (single) or `filename_sub_eng-1.srt` (multiple)
+- **Link Support** - Download video, extract subs, upload subs, delete video
+- **Directory Support** - Process folders without deleting original files
+
+### Usage:
+
+1. Send `/subex` to the bot
+2. Send link(s) or folder path:
+   <pre>
+   https://filehost.com/movie.mkv
+   </pre>
+   OR
+   <pre>
+   /content/drive/MyDrive/Movies
+   </pre>
+3. Bot extracts and uploads subtitles automatically!
+
+### Naming Convention:
+| Scenario | Output |
+|----------|--------|
+| Single English subtitle | `Movie_sub_eng.srt` |
+| Multiple English subtitles | `Movie_sub_eng-1.srt`, `Movie_sub_eng-2.srt` |
+| English + Tamil | `Movie_sub_eng.srt`, `Movie_sub_tam.srt` |
 
 ---
 
