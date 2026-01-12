@@ -105,6 +105,7 @@ Send `/clearlog` to start fresh (re-upload everything)
 ### Features:
 - **Max Quality Download** - Downloads best video + audio quality available
 - **Hardcoded English Subtitles** - Burns subtitles directly into video
+- **Per-Link Choice** - Choose with/without subs for each link individually
 - **Auto-Generated Support** - Uses auto-generated subs if no manual subs available
 - **Sequential Processing** - Playlists process one video at a time
 - **Lossless Quality** - CRF 17 encoding (no visible quality difference)
@@ -127,17 +128,31 @@ Send `/clearlog` to start fresh (re-upload everything)
    https://www.youtube.com/playlist?list=PLxxxxx
    </pre>
 
+### Subtitle Choice Options:
+
+**For Single Link:**
+- 🔥 With Subtitles - Hardcode English subs
+- 📹 Without Subtitles - Max quality, no subs
+
+**For Multiple Links:**
+- 🔥 With Subs / 📹 No Subs - Choose per link
+- ✅ All Remaining With Subs - Bulk apply to remaining
+- ❌ All Remaining No Subs - Bulk apply to remaining
+
+**For Playlist:**
+- Single choice applies to all videos in playlist
+
 ### Output:
 - **Filename**: Original YouTube video title
 - **Format**: `.mkv`
-- **Subtitles**: Hardcoded/burned into video
+- **Subtitles**: Hardcoded/burned into video (if selected)
 - **Quality**: Visually lossless (CRF 17)
 
 ### Processing Flow:
 | Step | Action |
 |------|--------|
 | 1 | Download max quality video + audio |
-| 2 | Download English subtitles (manual or auto-generated) |
+| 2 | Download English subtitles (if selected) |
 | 3 | Burn subtitles into video with FFmpeg |
 | 4 | Upload as `[Title].mkv` |
 | 5 | Cleanup and process next video |
