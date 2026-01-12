@@ -6,6 +6,8 @@ A powerful Telegram Bot to download and upload files to Telegram & Google Drive.
 
 - **📂 Directory Upload** - Upload entire folders from Google Drive
 - **🔗 URL Upload** - Download from URLs and upload to Telegram
+- **🔥 YouTube Hardcode Subs** - Download YouTube with burned-in English subtitles
+- **💎 Subtitle Extractor** - Extract subtitles from video files
 - **📦 Smart Splitting** - Automatic 1.8GB split for large files
 - **🔄 Resume Support** - Continue after Colab crash
 - **🧹 Auto Filename Cleaning** - Removes domains and formats nicely

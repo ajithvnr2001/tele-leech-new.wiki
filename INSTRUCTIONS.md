@@ -6,6 +6,7 @@ tupload - Upload files to telegram from URLs 🏎️
 gdupload - Upload files to google drive ☁️
 drupload - Upload files from a local directory / folder 📂
 ytupload - Upload ytdl link files 🐞
+ytdlhard - Download YouTube with hardcoded subtitles 🔥
 subex - Extract subtitles from videos and upload 💎
 settings - Edit Bot Settings ⚙
 setname - Set Custom File Name 📛
@@ -96,6 +97,50 @@ Send `/clearlog` to start fresh (re-upload everything)
 | Single English subtitle | `Movie_sub_eng.srt` |
 | Multiple English subtitles | `Movie_sub_eng-1.srt`, `Movie_sub_eng-2.srt` |
 | English + Tamil | `Movie_sub_eng.srt`, `Movie_sub_tam.srt` |
+
+---
+
+<h2><b>🔥 <u>YouTube Hardcode Subtitles (/ytdlhard)</u> »</b></h2>
+
+### Features:
+- **Max Quality Download** - Downloads best video + audio quality available
+- **Hardcoded English Subtitles** - Burns subtitles directly into video
+- **Auto-Generated Support** - Uses auto-generated subs if no manual subs available
+- **Sequential Processing** - Playlists process one video at a time
+- **Lossless Quality** - CRF 17 encoding (no visible quality difference)
+- **Smart Fallback** - If no English subs found, saves video without subtitles
+
+### Usage:
+
+1. Send `/ytdlhard` to the bot
+2. Send YouTube link(s) or playlist:
+   <pre>
+   https://www.youtube.com/watch?v=xxxxx
+   </pre>
+   OR multiple links:
+   <pre>
+   https://www.youtube.com/watch?v=xxxxx
+   https://www.youtube.com/watch?v=yyyyy
+   </pre>
+   OR a playlist:
+   <pre>
+   https://www.youtube.com/playlist?list=PLxxxxx
+   </pre>
+
+### Output:
+- **Filename**: Original YouTube video title
+- **Format**: `.mkv`
+- **Subtitles**: Hardcoded/burned into video
+- **Quality**: Visually lossless (CRF 17)
+
+### Processing Flow:
+| Step | Action |
+|------|--------|
+| 1 | Download max quality video + audio |
+| 2 | Download English subtitles (manual or auto-generated) |
+| 3 | Burn subtitles into video with FFmpeg |
+| 4 | Upload as `[Title].mkv` |
+| 5 | Cleanup and process next video |
 
 ---
 
