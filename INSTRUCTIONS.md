@@ -100,53 +100,37 @@ Send `/clearlog` to start fresh (re-upload everything)
 
 ---
 
-<h2><b>🔥 <u>YouTube Hardcode Subtitles (/ytdlhard)</u> »</b></h2>
+<h2><b>🔥 <u>YouTube Multi-Mode Downloader (/ytdlhard)</u> »</b></h2>
 
 ### Features:
-- **Max Quality Download** - Downloads best video + audio quality available
-- **Hardcoded English Subtitles** - Burns subtitles directly into video
-- **Per-Link Choice** - Choose with/without subs for each link individually
-- **Auto-Generated Support** - Uses auto-generated subs if no manual subs available
-- **Sequential Processing** - Playlists process one video at a time
-- **Lossless Quality** - CRF 17 encoding (no visible quality difference)
-- **Smart Fallback** - If no English subs found, saves video without subtitles
+- **Max Quality Download** - Downloads best video + audio quality available (4K, 1080p, etc.)
+- **Three Subtitle Options** - Burn-in, Separate SRT, or No Subs
+- **Per-Link Choice** - Choose individually for each link in a list
+- **Automatic Splitting** - **Videos > 2GB (or 4GB for Premium) are automatically split** to ensure successful Telegram upload.
+- **Fast Processing** - "No Subs" and "Separate Subs" modes use fast remuxing (no re-encoding)
+- **Lossless Hardcoding** - CRF 17 encoding for burned-in subtitles
 
 ### Usage:
 
 1. Send `/ytdlhard` to the bot
-2. Send YouTube link(s) or playlist:
-   <pre>
-   https://www.youtube.com/watch?v=xxxxx
-   </pre>
-   OR multiple links:
-   <pre>
-   https://www.youtube.com/watch?v=xxxxx
-   https://www.youtube.com/watch?v=yyyyy
-   </pre>
-   OR a playlist:
-   <pre>
-   https://www.youtube.com/playlist?list=PLxxxxx
-   </pre>
+2. Send YouTube link(s) or playlist
+3. Select your preferred mode for each link!
 
 ### Subtitle Choice Options:
 
-**For Single Link:**
-- 🔥 With Subtitles - Hardcode English subs
-- 📹 Without Subtitles - Max quality, no subs
+- **🔥 Hardcode Subtitles** - Burns English subtitles (original or auto-gen) into the video.
+- **🎥 Video + Separate Subs** - Downloads max quality video and separate `.srt` files. Both are uploaded.
+- **📹 No Subtitles** - Downloads max quality video only. (Fastest)
 
 **For Multiple Links:**
-- 🔥 With Subs / 📹 No Subs - Choose per link
-- ✅ All Remaining With Subs - Bulk apply to remaining
-- ❌ All Remaining No Subs - Bulk apply to remaining
-
-**For Playlist:**
-- Single choice applies to all videos in playlist
+- **Burn / Sep / None** - Choose individually
+- **✅ All Burn / 🎥 All Sep / ❌ All None** - Bulk apply to remaining links
 
 ### Output:
 - **Filename**: Original YouTube video title
 - **Format**: `.mkv`
-- **Subtitles**: Hardcoded/burned into video (if selected)
-- **Quality**: Visually lossless (CRF 17)
+- **Splitting**: Large videos are split into parts automatically!
+- **Quality**: Original YouTube quality (Max available)
 
 ### Processing Flow:
 | Step | Action |
